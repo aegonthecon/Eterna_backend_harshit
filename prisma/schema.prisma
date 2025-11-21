@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model UserOrder {
+  id            String         @id @default(uuid())
+  side          String         // "buy" or "sell"
+  inputToken    String
+  outputToken   String
+  amount        Float
+  status        String         // "pending", "routing", "building", "submitted", "confirmed", "failed"
+  txHash        String?
+  errorReason   String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  executionLogs ExecutionLog[]
+}
+
+model ExecutionLog {
+  id        String    @id @default(uuid())
+  orderId   String
+  order     UserOrder @relation(fields: [orderId], references: [id])
+  log       String
+  timestamp DateTime  @default(now())
+}

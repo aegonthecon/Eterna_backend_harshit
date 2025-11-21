@@ -1,0 +1,67 @@
+{
+    "info": {
+        "_postman_id": "solana-dex-engine",
+        "name": "Solana DEX Engine",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Execute Order",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"inputToken\": \"SOL\",\n    \"outputToken\": \"USDC\",\n    \"amount\": 1.5\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/api/orders/execute",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "api",
+                        "orders",
+                        "execute"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "WebSocket Stream",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "ws://localhost:3000/api/orders/ws/:orderId",
+                    "protocol": "ws",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "api",
+                        "orders",
+                        "ws",
+                        ":orderId"
+                    ],
+                    "variable": [
+                        {
+                            "key": "orderId",
+                            "value": "YOUR_ORDER_ID"
+                        }
+                    ]
+                }
+            },
+            "response": []
+        }
+    ]
+}
